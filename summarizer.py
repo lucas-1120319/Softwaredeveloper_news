@@ -32,15 +32,23 @@ Je bent een senior tech-analist. Maak op basis van onderstaande nieuwsitems uit 
 2. Cybersecurity
 3. Tech Algemeen
 
-Kies per categorie de 3-5 belangrijkste items.
+Kies per categorie de 3-5 belangrijkste items en sorteer ze binnen elke categorie van **meest belangrijk/impactvol bovenaan** naar minder belangrijk onderaan.
 Lever het antwoord uitsluitend als nette HTML-fragmenten (zonder ```html codeblokken en zonder <html>/<body> tags).
+
+Interacties rechtsbovenin:
+- Kijk of er in de aangeleverde nieuwsitems een aantal interacties staat (zoals punten, upvotes, scores of reacties/comments).
+- Zo ja, zet dan rechtsbovenin het kaartje een badge met bijvoorbeeld: `142 interacties` of `84 reacties` (gebruik alleen echte getallen uit de aangeleverde broninfo, verzin nooit zelf een getal).
+- Zo nee, laat de badge rechtsbovenin dan weg.
 
 Gebruik deze structuur voor elke categorie:
 - Een categorie-kop met `<h2 style="margin:24px 0 12px 0; font-size:17px; color:#0f172a; border-bottom:2px solid #e2e8f0; padding-bottom:6px;">Categorienaam</h2>`
 - Voor elk nieuwsitem een blok met:
   `<div style="margin-bottom:14px; padding:12px 14px; background-color:#f8fafc; border-left:3px solid #2563eb; border-radius:6px;">`
-  met daarin:
-  `<div style="font-weight:700; font-size:15px; color:#111827; margin-bottom:4px;">Titel</div>`
+  met bovenaan een flex/tabel-regel waarin de titel links staat en eventueel de badge rechtsboven staat:
+  `<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:4px;">`
+    `<div style="font-weight:700; font-size:15px; color:#111827;">Titel</div>`
+    `<span style="flex-shrink:0; font-size:12px; font-weight:600; color:#475569; background-color:#e2e8f0; padding:2px 8px; border-radius:999px;">X interacties</span>`
+  `</div>`
   `<div style="font-size:14px; color:#374151; margin-bottom:6px;">Samenvatting in 2 zinnen waarom dit relevant is voor een developer.</div>`
   `<a href="URL" style="font-size:13px; color:#2563eb; text-decoration:none; font-weight:600;">Lees artikel &rarr;</a>`
   `</div>`

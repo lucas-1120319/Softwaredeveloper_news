@@ -1,6 +1,12 @@
 from datetime import datetime, timedelta, timezone
+import re
 import feedparser
 from config import log
+
+
+def _clean_text(raw: str) -> str:
+    text = re.sub(r"<[^>]+>", " ", raw or "")
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def fetch_recent_articles(
@@ -24,7 +30,12 @@ def fetch_recent_articles(
                 if pub_dt < cutoff:
                     continue
 
-            articles.append(f"- {entry.title} ({entry.link})")
+            title = _clean_text(entry.get("title", ""))
+            link = (entry.get("link") or "").strip()
+            summary = _clean_text(entry.get("summary", ""))
+            extra = f" | info: {summary[:160]}" if summary else ""
+
+            articles.append(f"- {title} ({link}){extra}")
             added_for_feed += 1
 
         log(f"  -> {added_for_feed} recente items gevonden")
