@@ -29,4 +29,4 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           DIGEST_MODE: ${{ github.event.schedule == '17 11 * * 5' && 'weekly' || 'daily' }}
-        run: python digest.py
+        run: python -u digest.py
