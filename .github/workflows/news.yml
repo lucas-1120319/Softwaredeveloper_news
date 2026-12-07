@@ -1,7 +1,7 @@
 name: Tech & Security News Digest
 
 on:
-  workflow_dispatch: # Handmatig testen met 1 klik
+  workflow_dispatch:
   schedule:
     # Elke dag om 06:00 UTC (07:00 Nederlandse wintertijd)
     - cron: '0 6 * * *'
@@ -26,5 +26,6 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           DIGEST_MODE: ${{ github.event.schedule == '0 11 * * 5' && 'weekly' || 'daily' }}
         run: python digest.py

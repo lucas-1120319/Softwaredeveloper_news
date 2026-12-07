@@ -54,14 +54,15 @@ response = client.models.generate_content(
     contents=prompt,
 )
 
-# 4. Verstuur per e-mail via Gmail SMTP
+# 4. Verstuur van je nieuwe Gmail naar je school-e-mail
 sender = os.environ["GMAIL_USER"]
 password = os.environ["GMAIL_APP_PASSWORD"]
+recipient = os.environ["RECIPIENT_EMAIL"]
 
 msg = MIMEText(response.text, "plain", "utf-8")
 msg["Subject"] = f"{'Ochtendbriefing' if MODE == 'daily' else 'Weekoverzicht'} Dev, Security & Tech"
 msg["From"] = sender
-msg["To"] = sender
+msg["To"] = recipient
 
 with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
     server.login(sender, password)
