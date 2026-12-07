@@ -1,0 +1,30 @@
+name: Tech & Security News Digest
+
+on:
+  workflow_dispatch: # Handmatig testen met 1 klik
+  schedule:
+    # Elke dag om 06:00 UTC (07:00 Nederlandse wintertijd)
+    - cron: '0 6 * * *'
+    # Elke vrijdag om 11:00 UTC (12:00 Nederlandse wintertijd)
+    - cron: '0 11 * * 5'
+
+jobs:
+  send-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installeer packages
+        run: pip install feedparser google-genai
+
+      - name: Run digest
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          DIGEST_MODE: ${{ github.event.schedule == '0 11 * * 5' && 'weekly' || 'daily' }}
+        run: python digest.py
