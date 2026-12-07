@@ -1,9 +1,11 @@
 import os
 import smtplib
+import time
 from email.mime.text import MIMEText
 from datetime import datetime, timedelta, timezone
 import feedparser
 from google import genai
+from google.genai import errors
 
 # 1. Configuratie
 MODE = os.getenv("DIGEST_MODE", "daily")  # "daily" of "weekly"
@@ -33,7 +35,7 @@ for url in FEEDS:
 
 news_blob = "\n".join(articles[:80])
 
-# 3. Laat Gemini het overzicht maken
+# 3. Laat Gemini het overzicht maken (met automatische retry bij tijdelijke drukte)
 client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
 
 timeframe = "afgelopen 24 uur" if MODE == "daily" else "afgelopen week"
@@ -49,10 +51,21 @@ Nieuwsitems:
 {news_blob}
 """
 
-response = client.models.generate_content(
-    model="gemini-3.8-flash",
-    contents=prompt,
-)
+response = None
+for attempt in range(4):
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.8-flash",
+            contents=prompt,
+        )
+        break
+    except errors.APIError as e:
+        if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+            wait_seconds = 10 * (attempt + 1)
+            print(f"Tijdelijke API-fout ({e.code}), over {wait_seconds}s opnieuw proberen...")
+            time.sleep(wait_seconds)
+        else:
+            raise
 
 # 4. Verstuur van je nieuwe Gmail naar je school-e-mail
 sender = os.environ["GMAIL_USER"]
