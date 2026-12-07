@@ -2,10 +2,16 @@ name: Tech & Security News Digest
 
 on:
   workflow_dispatch:
+    inputs:
+      use_mock_data:
+        description: 'Gebruik fake testdata (bespaart AI-tokens)'
+        required: false
+        default: true
+        type: boolean
   schedule:
-    # Elke dag om 03:17 UTC (04:17 Nederlandse wintertijd - rustig moment op servers)
+    # Elke dag om 03:17 UTC
     - cron: '17 3 * * *'
-    # Elke vrijdag om 11:17 UTC (12:17 Nederlandse wintertijd)
+    # Elke vrijdag om 11:17 UTC
     - cron: '17 11 * * 5'
 
 jobs:
@@ -29,4 +35,5 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           DIGEST_MODE: ${{ github.event.schedule == '17 11 * * 5' && 'weekly' || 'daily' }}
-        run: python -u digest.py
+          USE_MOCK_DATA: ${{ github.event_name == 'workflow_dispatch' && inputs.use_mock_data || 'false' }}
+        run: python -u main.py
